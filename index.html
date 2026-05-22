@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>DreamScape AI</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+
+  <!-- Background Glow -->
+  <div class="bg-glow glow1"></div>
+  <div class="bg-glow glow2"></div>
+  <div class="bg-glow glow3"></div>
+
+  <!-- Navbar -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+      ✨ DreamScape AI
+    </div>
+
+    <div class="nav-links">
+
+      <button onclick="openTab('personalityTab')">
+        Personality
+      </button>
+
+      <button onclick="openTab('careerTab')">
+        Career
+      </button>
+
+      <button onclick="openTab('productivityTab')">
+        Productivity
+      </button>
+
+      <button onclick="openTab('visionTab')">
+        Vision
+      </button>
+
+    </div>
+
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="hero-left">
+
+      <span class="small-tag">
+        FUTURE STARTS HERE
+      </span>
+
+      <h1>
+        Design Your Future ✨
+      </h1>
+
+      <h2 class="typing-text"></h2>
+
+      <p>
+        Explore your dream career, glow-up journey,
+        productivity lifestyle and AI-powered future.
+      </p>
+
+      <button class="main-btn" onclick="openTab('careerTab')">
+        Enter DreamScape →
+      </button>
+
+    </div>
+
+    <div class="hero-right">
+
+      <div class="girl-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1000&auto=format&fit=crop"
+        />
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Personality Tab -->
+
+  <section class="popup-tab" id="personalityTab">
+
+    <div class="popup-box">
+
+      <span class="close-btn"
+        onclick="closeTab('personalityTab')">
+        ✖
+      </span>
+
+      <h1 class="section-title">
+        Personality Analyzer 💜
+      </h1>
+
+      <div class="personality-container">
+
+        <div class="personality-card"
+          data-type="creative">
+
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png"
+          />
+
+          <h3>Creative Thinker</h3>
+
+        </div>
+
+        <div class="personality-card"
+          data-type="leader">
+
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/6997/6997662.png"
+          />
+
+          <h3>Strategic Leader</h3>
+
+        </div>
+
+        <div class="personality-card"
+          data-type="builder">
+
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+          />
+
+          <h3>Visionary Builder</h3>
+
+        </div>
+
+        <div class="personality-card"
+          data-type="artist">
+
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png"
+          />
+
+          <h3>Digital Artist</h3>
+
+        </div>
+
+        <div class="personality-card"
+          data-type="innovator">
+
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
+          />
+
+          <h3>Tech Innovator</h3>
+
+        </div>
+
+      </div>
+
+      <div class="result-card" id="resultCard">
+
+        <h2>Select Your Personality ✨</h2>
+
+        <p>
+          Your AI personality result will appear here.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Career Tab -->
+
+  <section class="popup-tab" id="careerTab">
+
+    <div class="popup-box">
+
+      <span class="close-btn"
+        onclick="closeTab('careerTab')">
+        ✖
+      </span>
+
+      <h1 class="section-title">
+        Career Explorer 🚀
+      </h1>
+
+      <div class="career-container"
+        id="careerContainer">
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Productivity -->
+
+  <section class="popup-tab"
+    id="productivityTab">
+
+    <div class="popup-box">
+
+      <span class="close-btn"
+        onclick="closeTab('productivityTab')">
+        ✖
+      </span>
+
+      <h1 class="section-title">
+        Productivity Hub ⚡
+      </h1>
+
+      <div class="productivity-grid">
+
+        <!-- Timer -->
+
+        <div class="glass-card">
+
+          <h2>Pomodoro Timer</h2>
+
+          <div class="timer"
+            id="timer">
+            25:00
+          </div>
+
+          <div class="timer-buttons">
+
+            <button onclick="startTimer()">
+              Start
+            </button>
+
+            <button onclick="resetTimer()">
+              Reset
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Task -->
+
+        <div class="glass-card">
+
+          <h2>Daily Goals</h2>
+
+          <div class="task-input">
+
+            <input type="text"
+              id="taskInput"
+              placeholder="Add your goal..."
+            />
+
+            <button onclick="addTask()">
+              Add
+            </button>
+
+          </div>
+
+          <ul id="taskList"></ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Vision -->
+
+  <section class="popup-tab"
+    id="visionTab">
+
+    <div class="popup-box">
+
+      <span class="close-btn"
+        onclick="closeTab('visionTab')">
+        ✖
+      </span>
+
+      <h1 class="section-title">
+        Future Vision Board 🌸
+      </h1>
+
+      <div class="vision-grid">
+
+        <div class="vision-card">
+          <h2>Luxury Future</h2>
+
+          <p>
+            Travel the world and build your dream life.
+          </p>
+        </div>
+
+        <div class="vision-card">
+          <h2>Main Character Era</h2>
+
+          <p>
+            Become confident, successful and unstoppable.
+          </p>
+        </div>
+
+        <div class="vision-card">
+          <h2>Dream Career</h2>
+
+          <p>
+            Work on futuristic ideas and AI innovations.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
